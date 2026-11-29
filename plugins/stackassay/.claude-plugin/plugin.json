@@ -1,6 +1,6 @@
 {
   "name": "stackassay",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. Free, no keys.",
   "author": {
     "name": "Stack Assay",
@@ -14,5 +14,6 @@
     "benchmarks",
     "research"
   ],
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "repository": "https://github.com/orionfold/stackassay-plugins"
 }

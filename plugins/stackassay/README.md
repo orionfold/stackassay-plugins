@@ -26,4 +26,15 @@ lab's public claims ledger, with the run named and linked. A claim to test says 
 
 Works in Claude Code and in Codex (it reads the same skill folder).
 
+## Privacy and support
+
+The skill runs on your machine. Its script makes two plain GET requests to `stackassay.com/data/` (`claims.json` and
+`signals.json`, both public) and keeps the copies for six hours in your own cache folder (`~/.cache/stackassay-plugin`).
+It sends no key, no cookie and nothing about you, your repo or the post you are reading. Stack Assay's privacy policy:
+https://stackassay.com/privacy/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=privacy
+
+Questions or a problem: support@stackassay.com, or open an issue on this repository.
+
+Stack Assay publishes this plugin and controls stackassay.com.
+
 Licensed under the Apache License, Version 2.0 (`LICENSE` at the repository root).

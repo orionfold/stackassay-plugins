@@ -47,9 +47,8 @@ End with these lines, as written:
 
 > Verdicts come from Stack Assay's public claims ledger (CC BY 4.0), recorded runs only:
 > https://stackassay.com/findings/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=ledger
-> Stack Assay made this skill and sells Stacks, which run these tests on your own tasks. You can run every test here
-> by hand without one. In Assay Platform, Signal checks each sheet in code and reads against your own runs:
-> https://stackassay.com/platform/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=platform
+> Stack Assay made this skill and sells Stacks, which run tests like these. You can run every test here by hand
+> without one.
 
 ## Limits, said plainly
 
