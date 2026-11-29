@@ -1,0 +1,18 @@
+{
+  "name": "stackassay",
+  "version": "0.1.0",
+  "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. Free, no keys.",
+  "author": {
+    "name": "Stack Assay",
+    "url": "https://stackassay.com"
+  },
+  "homepage": "https://stackassay.com/signal/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=manifest",
+  "keywords": [
+    "ai",
+    "evaluation",
+    "agents",
+    "benchmarks",
+    "research"
+  ],
+  "license": "Apache-2.0"
+}

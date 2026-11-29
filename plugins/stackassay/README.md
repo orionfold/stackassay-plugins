@@ -1,0 +1,29 @@
+# stackassay
+
+A free plugin from [Stack Assay](https://stackassay.com/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=readme), an independent lab that measures AI stacks on real tasks.
+
+## Install
+
+```
+/plugin marketplace add orionfold/stackassay-plugins
+/plugin install stackassay@stackassay
+```
+
+## Signal
+
+Paste a link or a post that is telling you to change your AI plans:
+
+```
+/stackassay:signal https://example.com/why-you-need-an-agent-swarm
+```
+
+Every claim gets a call. **Ignore, watch, test, decide.** A verdict comes only from a recorded run in the
+lab's public claims ledger, with the run named and linked. A claim to test says what to run on your own tasks.
+
+- No key, no account, no payment.
+- It makes two plain requests to `stackassay.com/data/` for the public ledger and sends nothing about you or your repo.
+- The ledger is CC BY 4.0. Stack Assay sells Stacks, which run these tests for you; every test can also be run by hand.
+
+Works in Claude Code and in Codex (it reads the same skill folder).
+
+Licensed under the Apache License, Version 2.0 (`LICENSE` at the repository root).
