@@ -1,6 +1,6 @@
 {
   "name": "stackassay",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. Free, no keys.",
   "author": {
     "name": "Stack Assay",
@@ -15,5 +15,9 @@
     "research"
   ],
   "license": "Apache-2.0",
-  "repository": "https://github.com/orionfold/stackassay-plugins"
+  "repository": "https://github.com/orionfold/stackassay-plugins",
+  "displayName": "Stack Assay",
+  "privacyPolicyUrl": "https://stackassay.com/privacy/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=privacy",
+  "supportUrl": "https://github.com/orionfold/stackassay-plugins/issues",
+  "documentationUrl": "https://github.com/orionfold/stackassay-plugins/tree/main/plugins/stackassay#readme"
 }

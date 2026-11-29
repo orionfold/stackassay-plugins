@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Plugins from Stack Assay, an independent lab that measures AI stacks on real tasks.",
-    "version": "0.2.1"
+    "version": "0.2.2"
   },
   "plugins": [
     {
       "name": "stackassay",
       "source": "./plugins/stackassay",
       "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. Free, no keys.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": {
         "name": "Stack Assay"
       },
