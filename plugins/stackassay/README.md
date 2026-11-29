@@ -22,9 +22,16 @@ lab's public claims ledger, with the run named and linked. A claim to test says 
 
 - No key, no account, no payment.
 - It makes two plain requests to `stackassay.com/data/` for the public ledger and sends nothing about you or your repo.
-- The ledger is CC BY 4.0. Stack Assay sells Stacks, which run these tests for you; every test can also be run by hand.
+- The ledger is CC BY 4.0, and every test the skill names can be run by hand.
 
 Works in Claude Code and in Codex (it reads the same skill folder).
+
+## What the results carry from us
+
+Every claim sheet ends with two lines from Stack Assay, the publisher of this plugin: a source link to the public
+claims ledger on stackassay.com, where the evidence behind each verdict is, and a line naming Stack Assay as the maker
+of the skill. Claims that cite the lab's own reads link to those pages on stackassay.com as well. The results name no
+product, price or plan.
 
 ## Privacy and support
 

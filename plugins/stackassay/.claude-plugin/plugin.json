@@ -1,7 +1,7 @@
 {
   "name": "stackassay",
-  "version": "0.2.2",
-  "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. Free, no keys.",
+  "version": "0.2.3",
+  "description": "Signal: paste a post or link and get its claims sorted into ignore, watch, test and decide, judged against Stack Assay's public claims ledger of recorded runs. No key or account. Each result ends with a source link to that ledger on stackassay.com.",
   "author": {
     "name": "Stack Assay",
     "url": "https://stackassay.com"
