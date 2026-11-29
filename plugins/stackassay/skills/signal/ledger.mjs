@@ -2,24 +2,52 @@
 /**
  * Prints Stack Assay's public claims ledger and Signal reads as numbered references a claim sheet may cite.
  * It makes two plain GET requests to stackassay.com/data/ (public files, CC BY 4.0) and sends nothing else: no key,
- * no cookie, nothing about your repo. Copies are kept for six hours in the system temp folder.
+ * no cookie, nothing about your repo. Copies are kept for six hours in your own cache folder
+ * (~/.cache/stackassay-plugin, or under XDG_CACHE_HOME).
  *
  *   node ledger.mjs           the references, as text
  *   node ledger.mjs --json    the same, as JSON
  */
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 const BASE = 'https://stackassay.com/data'
 const TTL_MS = 6 * 3600_000
-const cache = join(tmpdir(), 'stackassay-plugin')
+/** A cache folder only this user can write: never the shared temp folder, where another account could plant a file. */
+const cache = join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'stackassay-plugin')
+
+/** True when the cache folder is a real folder of ours that nobody else can write. Creates it when missing. */
+function cacheUsable() {
+  try {
+    mkdirSync(cache, { recursive: true, mode: 0o700 })
+    const st = lstatSync(cache)
+    if (!st.isDirectory()) return false
+    if (typeof process.getuid === 'function' && (st.uid !== process.getuid() || (st.mode & 0o022) !== 0)) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** A cached copy when it is a plain file (not a link) and fresh; otherwise nothing. */
+function readCached(file) {
+  try {
+    const st = lstatSync(file)
+    if (!st.isFile() || Date.now() - st.mtimeMs >= TTL_MS) return undefined
+    return JSON.parse(readFileSync(file, 'utf8'))
+  } catch {
+    return undefined
+  }
+}
 
 async function get(name) {
+  const usable = cacheUsable()
   const file = join(cache, name)
-  try {
-    if (Date.now() - statSync(file).mtimeMs < TTL_MS) return JSON.parse(readFileSync(file, 'utf8'))
-  } catch {}
+  if (usable) {
+    const hit = readCached(file)
+    if (hit !== undefined) return hit
+  }
   let res
   try {
     res = await fetch(`${BASE}/${name}`, { headers: { accept: 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(10_000) })
@@ -28,10 +56,13 @@ async function get(name) {
   }
   if (!res.ok) throw new Error(`stackassay.com answered HTTP ${res.status} for ${name}`)
   const data = await res.json()
-  try {
-    mkdirSync(cache, { recursive: true })
-    writeFileSync(file, JSON.stringify(data))
-  } catch {}
+  if (usable) {
+    try {
+      const tmp = join(cache, `${name}.${process.pid}.tmp`)
+      writeFileSync(tmp, JSON.stringify(data), { mode: 0o600, flag: 'wx' })
+      renameSync(tmp, file)
+    } catch {}
+  }
   return data
 }
 
