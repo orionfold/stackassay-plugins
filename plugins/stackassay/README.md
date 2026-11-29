@@ -28,9 +28,10 @@ Works in Claude Code and in Codex (it reads the same skill folder).
 
 ## Privacy and support
 
-The skill runs on your machine. Its script makes two plain GET requests to `stackassay.com/data/` (`claims.json` and
-`signals.json`, both public) and keeps the copies for six hours in your own cache folder (`~/.cache/stackassay-plugin`).
-It sends no key, no cookie and nothing about you, your repo or the post you are reading. Stack Assay's privacy policy:
+The skill runs on your machine. It makes two plain GET requests to `stackassay.com/data/` (`claims.json` and
+`signals.json`, both public) each time it runs, and stores nothing.
+The requests carry no key, no cookie and nothing about you, your repo or the post you are reading. The plugin holds no
+scripts or programs: it is one written skill. Stack Assay's privacy policy:
 https://stackassay.com/privacy/?utm_source=plugin&utm_medium=referral&utm_campaign=signal-plugin&utm_content=privacy
 
 Questions or a problem: support@stackassay.com, or open an issue on this repository.
